@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071624">
+  <meta name="description" content="استوديو مستقل لتصميم طائرات مفاهيمية وتجربتها في محاكاة تعليمية مبسطة.">
+  <meta name="color-scheme" content="dark light">
+  <title>SKYFORGE | استوديو تصميم الطائرات</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Skyforge home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23.7 4.5 28 19l14.2 7.5-14.4 2.7-4.1 14.3-4.1-14.3L5 26.5 19.2 19l4.5-14.5Z" fill="currentColor"/><circle cx="24" cy="25" r="3.3" fill="#071624"/></svg></span>
+        <span><strong>SKYFORGE</strong><small>AIRCRAFT STUDIO</small></span>
+      </a>
+      <nav class="mode-nav" aria-label="أوضاع التطبيق">
+        <button id="designModeBtn" class="mode-btn active" type="button">الاستوديو <span>STUDIO</span></button>
+        <button id="flightModeBtn" class="mode-btn" type="button">جرّب الطيران <span>FLIGHT SIM</span></button>
+      </nav>
+      <div class="top-actions">
+        <button id="installBtn" class="button button-quiet install-btn" type="button" hidden>تثبيت التطبيق</button>
+        <button id="themeBtn" class="icon-button" type="button" aria-label="تغيير المظهر" title="تغيير المظهر">◐</button>
+        <button id="saveBtn" class="button button-primary" type="button"><span aria-hidden="true">↳</span> حفظ التصميم</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> CONCEPT AIRCRAFT LAB <span class="eyebrow-line"></span> <span>AHMED HAZEM</span></div>
+          <h1>صمّم فكرتك.<br><em>واركبها بنفسك.</em></h1>
+          <p>استوديو طائرات مستقل. غيّر الأبعاد والدفع، شوف المساقط تتبدّل، وبعدها جرّب تصميمك في محاكاة طيران داخل المتصفح.</p>
+          <div class="hero-actions">
+            <button id="heroFlightBtn" class="button button-primary" type="button">ابدأ تجربة الطيران <span aria-hidden="true">↗</span></button>
+            <span class="micro-note">MODELS ARE CONCEPTS · NOT CERTIFIED AIRCRAFT</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <svg viewBox="0 0 640 340" role="img">
+            <defs><linearGradient id="wingGlow" x1="0" x2="1"><stop stop-color="#27cbb9" stop-opacity=".38"/><stop offset=".48" stop-color="#c9fff2"/><stop offset="1" stop-color="#2caeb5" stop-opacity=".42"/></linearGradient></defs>
+            <ellipse cx="320" cy="295" rx="250" ry="16" fill="#14b8a6" opacity=".11"/>
+            <path d="M325 43 342 165 589 236 590 249 346 224 336 280 320 303 304 280 294 224 50 249 51 236 298 165 315 43Z" fill="url(#wingGlow)" stroke="#8ef0dc" stroke-width="2"/>
+            <path d="m318 44 2-19 8 20 13 126-21-7-17 7 15-127Z" fill="#d9fff5"/>
+            <path d="m320 180 16 7 10 18-26-4-26 4 10-18 16-7Z" fill="#49d4c1"/>
+            <path d="M319 70v219M105 239l189-20m242 20-190-20" stroke="#c9fff2" stroke-opacity=".44" stroke-width="1" stroke-dasharray="4 7"/>
+            <circle cx="320" cy="190" r="6" fill="#fff"/>
+          </svg>
+          <div class="hero-coord coord-a">27° 58' N</div><div class="hero-coord coord-b">ENGINE START / 01</div>
+          <div class="art-caption"><span>01 — BUILD</span><span>02 — FLY</span></div>
+        </div>
+      </section>
+
+      <div class="safety-banner" role="note">
+        <span class="safety-icon" aria-hidden="true">!</span>
+        <div><strong>استوديو تعليمي للمفاهيم فقط</strong><p>الأشكال والحسابات ومحاكاة الطيران مبسطة لأغراض التعلم والترفيه. ليست تصميمًا هندسيًا معتمدًا، ولا بيانات أداء لطائرة حقيقية، ولا تصلح للتدريب أو التشغيل أو البناء أو اتخاذ قرار طيران.</p></div>
+        <span class="banner-tag">SIMULATION ONLY</span>
+      </div>
+
+      <section id="studioScreen" class="studio-screen" aria-labelledby="studioHeading">
+        <div class="section-head">
+          <div><div class="section-kicker">AIRFRAME / 01</div><h2 id="studioHeading">استوديو التصميم</h2><p>ابدأ من قالب مفاهيمي، وبعدها تحكّم في كل متغير.</p></div>
+          <div class="section-tools">
+            <button id="newDesignBtn" class="button button-quiet" type="button">＋ تصميم جديد</button>
+            <button id="exportBtn" class="button button-quiet" type="button">↓ تصدير JSON</button>
+            <button id="importBtn" class="button button-quiet" type="button">↑ استيراد</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </div>
+
+        <div class="presets" id="presetGrid" aria-label="قوالب مفاهيمية"></div>
+
+        <div class="workspace-grid">
+          <section class="panel design-panel" aria-label="محرر الطائرة">
+            <div class="panel-head"><div><div class="panel-index">01 / CONFIGURATION</div><h3>هوية التكوين</h3></div><span class="panel-mark">✳</span></div>
+            <label class="field-label" for="designName">اسم التصميم <span>DESIGN NAME</span></label>
+            <input id="designName" class="text-input" type="text" maxlength="44" autocomplete="off" placeholder="اكتب اسم فكرتك">
+            <div class="field-grid">
+              <label class="field-label" for="roleSelect">الدور المفاهيمي <span>ROLE</span>
+                <select id="roleSelect" class="select-input">
+                  <option value="trainer">مدرّبة مدنية · TRAINER</option>
+                  <option value="utility">نقل خفيف · UTILITY</option>
+                  <option value="regional">نقل إقليمي · REGIONAL</option>
+                  <option value="recon">استطلاع غير مسلح · RECONCEPT</option>
+                </select>
+              </label>
+              <label class="field-label" for="engineSelect">منظومة الدفع <span>PROPULSION</span>
+                <select id="engineSelect" class="select-input">
+                  <option value="prop">مروحة · PROP</option>
+                  <option value="jet">نفاثة مبسطة · JET</option>
+                  <option value="electric">كهربائية · ELECTRIC</option>
+                </select>
+              </label>
+            </div>
+            <div class="control-group">
+              <div class="control-title"><strong>كتلة التصميم</strong><span>MASS · kg</span></div>
+              <div class="range-row"><input id="mass" type="range" min="500" max="18000" step="50"><output id="massValue"></output></div>
+            </div>
+            <div class="control-group">
+              <div class="control-title"><strong>قوة الدفع القصوى</strong><span>MAX THRUST · kN</span></div>
+              <div class="range-row"><input id="thrust" type="range" min="1" max="90" step="0.5"><output id="thrustValue"></output></div>
+            </div>
+            <div class="control-group">
+              <div class="control-title"><strong>ارتفاع الجو في التقدير</strong><span>ALTITUDE · m</span></div>
+              <div class="range-row"><input id="altitude" type="range" min="0" max="10000" step="250"><output id="altitudeValue"></output></div>
+            </div>
+            <div class="divider"></div>
+            <div class="panel-head compact"><div><div class="panel-index">02 / WING PLANFORM</div><h3>الجناح</h3></div><span class="unit-badge">METRIC</span></div>
+            <div class="control-group">
+              <div class="control-title"><strong>باع الجناح</strong><span>WINGSPAN · m</span></div>
+              <div class="range-row"><input id="span" type="range" min="6" max="38" step="0.2"><output id="spanValue"></output></div>
+            </div>
+            <div class="control-group">
+              <div class="control-title"><strong>مساحة الجناح</strong><span>WING AREA · m²</span></div>
+              <div class="range-row"><input id="area" type="range" min="10" max="150" step="0.5"><output id="areaValue"></output></div>
+            </div>
+            <div class="control-group">
+              <div class="control-title"><strong>زاوية السهم</strong><span>SWEEP · °</span></div>
+              <div class="range-row"><input id="sweep" type="range" min="0" max="40" step="1"><output id="sweepValue"></output></div>
+            </div>
+            <div class="field-grid smaller-grid">
+              <div class="control-group"><div class="control-title"><strong>تضيّق الجناح</strong><span>TAPER</span></div><div class="range-row"><input id="taper" type="range" min="0.35" max="1" step="0.01"><output id="taperValue"></output></div></div>
+              <div class="control-group"><div class="control-title"><strong>زاوية التمييل</strong><span>DIHEDRAL · °</span></div><div class="range-row"><input id="dihedral" type="range" min="0" max="9" step="0.5"><output id="dihedralValue"></output></div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="panel-head compact"><div><div class="panel-index">03 / AERO ASSUMPTIONS</div><h3>افتراضات التقدير</h3></div><span class="panel-mark subtle">≈</span></div>
+            <div class="field-grid smaller-grid">
+              <div class="control-group"><div class="control-title"><strong>CL max</strong><span>ESTIMATE</span></div><div class="range-row"><input id="clMax" type="range" min="1.05" max="2.1" step="0.05"><output id="clMaxValue"></output></div></div>
+              <div class="control-group"><div class="control-title"><strong>CD 0</strong><span>ESTIMATE</span></div><div class="range-row"><input id="cd0" type="range" min="0.018" max="0.06" step="0.001"><output id="cd0Value"></output></div></div>
+            </div>
+            <p class="small-disclaimer">تغيير CL max وCD 0 لا ينتج قيمًا مختبرة. معامل الرفع الحقيقي يحتاج بيانات واختبار مناسبين.</p>
+            <div class="divider"></div>
+            <div class="panel-head compact"><div><div class="panel-index">YOUR DESIGNS</div><h3>تصميماتك المحفوظة</h3></div><span id="savedCount" class="unit-badge">0</span></div>
+            <div id="savedDesigns" class="saved-list"></div>
+          </section>
+
+          <div class="visual-column">
+            <section class="panel views-panel" aria-label="رسم مساقط التصميم">
+              <div class="panel-head"><div><div class="panel-index">LIVE GEOMETRY / 04</div><h3><span id="visualName">Concept aircraft</span></h3><p>المساقط تتحدّث مع كل تعديل.</p></div><span class="live-pill"><i></i> LIVE</span></div>
+              <div class="views-grid">
+                <div class="view-card view-large"><div class="view-label">TOP VIEW <span>مسقط علوي</span></div><svg id="topView" viewBox="0 0 520 230" role="img" aria-label="المسقط العلوي للطائرة"></svg><div class="view-dimension"><span>SPAN</span><strong id="spanDim">11.2 m</strong></div></div>
+                <div class="view-card"><div class="view-label">SIDE VIEW <span>مسقط جانبي</span></div><svg id="sideView" viewBox="0 0 520 180" role="img" aria-label="المسقط الجانبي للطائرة"></svg><div class="view-dimension"><span>FUSELAGE</span><strong id="lengthDim">12.9 m</strong></div></div>
+                <div class="view-card"><div class="view-label">FRONT VIEW <span>مسقط أمامي</span></div><svg id="frontView" viewBox="0 0 520 170" role="img" aria-label="المسقط الأمامي للطائرة"></svg><div class="view-dimension"><span>DIHEDRAL</span><strong id="dihedralDim">3°</strong></div></div>
+              </div>
+              <div class="views-footer"><span>CONCEPT GEOMETRY · NOT FOR MANUFACTURE</span><span>METRIC / SI</span></div>
+            </section>
+
+            <section class="panel metrics-panel">
+              <div class="panel-head"><div><div class="panel-index">PERFORMANCE SNAPSHOT / 05</div><h3>قراءة مفاهيمية</h3></div><span class="panel-mark">↗</span></div>
+              <div class="metrics-grid">
+                <article class="metric-card"><span>ASPECT RATIO</span><strong id="metricAR">—</strong><small>نسبة الاستطالة · b² / S</small></article>
+                <article class="metric-card"><span>WING LOADING</span><strong id="metricLoad">—</strong><small>كتلة / مساحة الجناح · kg/m²</small></article>
+                <article class="metric-card metric-highlight"><span>STALL SPEED · EST.</span><strong id="metricStall">—</strong><small>تقدير مبسّط عند CL max</small></article>
+                <article class="metric-card"><span>L / D · EST.</span><strong id="metricLD">—</strong><small>نسبة الرفع إلى السحب عند 1.3 Vs</small></article>
+              </div>
+              <div class="metric-equation"><span>SIMULATION ESTIMATE</span><code>q = ½ρV² &nbsp; · &nbsp; L = q S CL &nbsp; · &nbsp; CD ≈ CD₀ + CL²/(π e AR)</code></div>
+            </section>
+
+            <details class="panel source-panel">
+              <summary><span>المراجع والحدود الهندسية</span><span>REFERENCES + MODEL LIMITS</span></summary>
+              <div class="source-copy"><p>تعرض هذه الشاشة نموذجًا تعليميًا منخفض السرعة. معاملات الرفع والسحب الفعلية تتأثر بشكل الطائرة وحالة التدفق، وتحتاج بيانات تجريبية أو تحليلًا هندسيًا أعلى دقة.</p><ul>
+                <li><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/" target="_blank" rel="noopener noreferrer">NASA Glenn · Lift Equation</a></li>
+                <li><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-coefficient/" target="_blank" rel="noopener noreferrer">NASA Glenn · Lift Coefficient</a></li>
+                <li><a href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/modern-drag-equation/" target="_blank" rel="noopener noreferrer">NASA · Modern Drag Equation</a></li>
+                <li><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/" target="_blank" rel="noopener noreferrer">NASA Glenn · Induced Drag Coefficient</a></li>
+                <li><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/04_afh_ch3.pdf" target="_blank" rel="noopener noreferrer">FAA · Airplane Flying Handbook, Chapter 3</a></li>
+                <li><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf" target="_blank" rel="noopener noreferrer">FAA · Airplane Flying Handbook, Chapter 6</a></li>
+                <li><a href="https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/lifting-line-theory/" target="_blank" rel="noopener noreferrer">Embry-Riddle · Lifting Line &amp; Finite Wing Theory</a></li>
+                <li><a href="https://publishing.vt.edu/books/m/10.21061/configurationaerodynamics" target="_blank" rel="noopener noreferrer">Virginia Tech Publishing · Configuration Aerodynamics</a></li>
+              </ul></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="flightScreen" class="flight-screen" hidden aria-labelledby="flightHeading">
+        <div class="section-head flight-head"><div><div class="section-kicker">VIRTUAL FLIGHT DECK / 06</div><h2 id="flightHeading">جرّب تصميمك في الجو</h2><p>محاكاة مستقلة ومبسّطة. أدوات التحكم افتراضية ولا تمثّل إجراءات تشغيل طائرة حقيقية.</p></div><div class="section-tools"><span id="flightStatus" class="flight-status">على المدرج · بانتظار البدء</span><button id="exitFlightBtn" class="button button-quiet" type="button">العودة للاستوديو</button></div></div>
+        <section class="route-panel panel" aria-label="اختيار مطاري المغادرة والوصول"><div class="panel-head"><div><div class="panel-index">WORLD AIRPORTS / 05</div><h3>اختر مطار المغادرة والوصول</h3><p>خريطة عالمية من مجموعة بيانات المطارات. الرحلة الافتراضية فقط.</p></div><span class="live-pill"><i></i> OFFLINE DATA</span></div><div class="route-content"><div class="route-map-wrap"><canvas id="flightAirportMap" class="airport-map-canvas" width="1200" height="600" aria-label="خريطة مطارات مدنية وعسكرية حول العالم"></canvas><div class="airport-legend"><span class="civil">● مدني</span><span class="military">● عسكري</span><span class="dual">● مدني + عسكري</span></div><div class="map-loading" id="flightMapLoading">تحميل بيانات الخريطة…</div></div><div class="route-side"><div class="airport-role-select"><span>اختيار على الخريطة / PICK</span><div><button id="flightPickOrigin" class="role-chip active" type="button">من / ORIGIN</button><button id="flightPickDestination" class="role-chip" type="button">إلى / DESTINATION</button></div></div><label class="airport-search-label" for="flightAirportSearch">ابحث بالاسم أو الكود أو الدولة <span>SEARCH AIRPORTS</span></label><input id="flightAirportSearch" class="airport-search" type="search" autocomplete="off" placeholder="مثال: LHR · London · القاهرة"><div class="airport-type-filters" aria-label="تصفية نوع المطار"><button class="filter-chip active" type="button" data-airport-filter="all">الكل</button><button class="filter-chip" type="button" data-airport-filter="civil">مدني</button><button class="filter-chip" type="button" data-airport-filter="military">عسكري</button></div><div id="flightAirportResults" class="airport-results" aria-live="polite"></div><div class="route-stops"><div><span>FROM / المغادرة</span><strong id="routeOrigin">—</strong></div><span class="route-arrow">→</span><div><span>TO / الوصول</span><strong id="routeDestination">—</strong></div></div><div class="route-distance"><span>مسافة تقريبية / ROUTE DISTANCE</span><strong id="routeDistance">—</strong></div></div></div><div class="airport-data-note"><span>DATASET / SOURCES</span><p>OurAirports + OpenStreetMap/Overture؛ قاعدة بيانات المطارات المشتقة من OSM بموجب ODbL 1.0. التصنيف العسكري مأخوذ من فئة أو وسم المصدر، ولا يؤكد أن الموقع مفتوح أو مصرح بالهبوط فيه. قد تكون الأسماء أو الرموز أو المواقع أو التصنيفات قديمة أو ناقصة؛ الطيران هنا محاكاة فقط.</p><span id="airportDatasetCount">AIRPORT RECORDS · —</span></div></section>
+        <div class="flight-layout">
+          <section class="panel cockpit-panel">
+            <div class="sim-topline"><div><span class="panel-index">SIMULATION / NO REAL-WORLD USE</span><strong id="simAircraftName">—</strong></div><span class="live-pill"><i></i> OFFLINE SIM</span></div>
+            <div class="sim-wrap"><canvas id="simCanvas" aria-label="مشهد محاكاة طيران مفاهيمي" width="1200" height="700"></canvas>
+              <div id="simStartOverlay" class="sim-overlay"><div class="overlay-tag">VIRTUAL AIRCRAFT · CONCEPT MODE</div><h3>جاهز للتجربة؟</h3><p>تبدأ الطائرة من مدرج افتراضي. زوّد الدفع، وبعدها استخدم الرفع للتحليق.</p><button id="startSimBtn" class="button button-primary" type="button">بدء المحاكاة <span>↗</span></button><small>لا تستخدم هذه المحاكاة للتدريب أو أي قرار تشغيلي حقيقي.</small></div>
+            </div>
+            <div class="sim-metrics"><div><span>IAS</span><strong id="simSpeed">0</strong><small>km/h · SIMULATED</small></div><div><span>ALTITUDE</span><strong id="simAltitude">0</strong><small>m · SIMULATED</small></div><div><span>VERT. SPEED</span><strong id="simClimb">0</strong><small>m/s · SIMULATED</small></div><div><span>HEADING</span><strong id="simHeading">090°</strong><small>DEGREES · SIMULATED</small></div></div>
+          </section>
+          <aside class="panel controls-panel">
+            <div class="panel-head"><div><div class="panel-index">CONTROL INPUTS / 07</div><h3>أدوات التحكم</h3></div><span class="panel-mark">⌘</span></div>
+            <div class="throttle-card"><div class="control-title"><strong>الدفع</strong><span>THROTTLE · SIM ONLY</span></div><div class="throttle-controls"><button class="icon-button throttle-btn" type="button" data-throttle="-0.05" aria-label="خفض الدفع">−</button><input id="throttle" type="range" min="0" max="100" step="1" value="0" aria-label="الدفع الافتراضي"><button class="icon-button throttle-btn" type="button" data-throttle="0.05" aria-label="زيادة الدفع">＋</button></div><div class="throttle-readout"><span>ENGINE OUTPUT</span><strong id="throttleValue">0%</strong></div></div>
+            <div class="control-pads"><div class="pad-title"><span>PITCH / ELEVATOR</span><span>UP / DOWN</span></div><div class="pad pitch-pad"><button class="flight-input" data-input="pitch" data-value="1" type="button" aria-label="رفع الأنف">↑</button><span>NOSE</span><button class="flight-input" data-input="pitch" data-value="-1" type="button" aria-label="خفض الأنف">↓</button></div><div class="pad-title"><span>ROLL / AILERON</span><span>LEFT / RIGHT</span></div><div class="pad"><button class="flight-input" data-input="bank" data-value="-1" type="button" aria-label="ميل لليسار">↶</button><span>WINGS</span><button class="flight-input" data-input="bank" data-value="1" type="button" aria-label="ميل لليمين">↷</button></div><div class="pad-title"><span>YAW / RUDDER</span><span>LEFT / RIGHT</span></div><div class="pad"><button class="flight-input" data-input="yaw" data-value="-1" type="button" aria-label="دفة يسار">‹</button><span>NOSE</span><button class="flight-input" data-input="yaw" data-value="1" type="button" aria-label="دفة يمين">›</button></div></div>
+            <div class="key-hint"><span>KEYBOARD</span><p><kbd>↑</kbd> / <kbd>↓</kbd> Pitch <span class="hint-sep">·</span> <kbd>←</kbd> / <kbd>→</kbd> Roll</p><p><kbd>Shift</kbd> / <kbd>Ctrl</kbd> Throttle</p></div>
+            <button id="resetSimBtn" class="button button-quiet reset-btn" type="button">إعادة للطائرة على المدرج ↺</button>
+          </aside>
+        </div>
+        <div class="flight-caution"><span aria-hidden="true">!</span><p><strong>المحاكاة لا تُمثّل طائرة حقيقية.</strong> لا توجد هنا بيانات معتمدة للـ Flight Manual، ولا إجراءات Checklists، ولا تقييم صلاحية طيران. هذا نموذج تفاعلي مبسّط لأغراض التعلم والترفيه فقط.</p></div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="brand-foot"><span class="footer-mark">SF</span><span>SKYFORGE <small>AIRCRAFT STUDIO</small></span></div><span>DESIGNED BY <strong>AHMED HAZEM</strong></span><span>INDEPENDENT CONCEPT LAB · <span id="year"></span></span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./airport-map.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
